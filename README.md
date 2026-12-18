@@ -191,6 +191,22 @@ Contributor setup for local quality gates, agent-instruction sync, and CI. The c
 | Lefthook | 2.1.10 | macOS/Linux: `brew install lefthook`; Windows: `winget` or `scoop`; Linux distros: Debian/RPM/Alpine/Arch packages — see [lefthook docs](https://github.com/evilmartians/lefthook#install) for the exact package name per system |
 | AgentSync | 1.45.2 (`@dallay/agentsync` on npm) | invoked via `npx`, no global install needed |
 
+### npm wrapper type check
+
+Install [Bun](https://bun.com/docs/installation) at the version in `.bun-version`
+if you work on the wrapper. npm still installs the dependencies, and TypeScript
+still emits the release files:
+
+```bash
+cd npm/organiza
+npm install
+npm test       # checks types with Bun; does not emit files
+npm run build  # emits JavaScript and declarations with tsc
+```
+
+Bun is not required for Rust development, publishing, or running the published
+CLI.
+
 ### One-time setup
 
 ```bash
